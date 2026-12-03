@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://everychat-1.onrender.com/welcome</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://everychat-1.onrender.com/product/whatsapp</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://everychat-1.onrender.com/product/ai</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://everychat-1.onrender.com/product/inbox</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://everychat-1.onrender.com/product/customers</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://everychat-1.onrender.com/product/bookings</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://everychat-1.onrender.com/pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://everychat-1.onrender.com/security</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://everychat-1.onrender.com/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://everychat-1.onrender.com/privacy</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://everychat-1.onrender.com/terms</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://everychat-1.onrender.com/data-deletion</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+</urlset>
