@@ -5,7 +5,7 @@ import { PublicLayout } from "../components/PublicLayout";
 import { Reveal } from "../components/Reveal";
 import { Visual } from "../components/mocks";
 import { cn } from "../lib/cn";
-import { usePageTitle } from "../lib/hooks";
+import { Seo, faqJsonLd, organizationJsonLd, softwareJsonLd, websiteJsonLd } from "../lib/seo";
 import { FAQ, PRODUCTS } from "../site/content";
 
 /* ---------------- hero: an example chat that turns into records ---------------- */
@@ -134,12 +134,17 @@ function BeforeAfter() {
 
 /* ---------------- page ---------------- */
 export default function LandingPage() {
-  usePageTitle("Your WhatsApp number, answered by AI");
   const [tab, setTab] = useState(0);
   const product = PRODUCTS[tab];
 
   return (
     <PublicLayout>
+      <Seo
+        title="Your WhatsApp number, answered by AI"
+        description="Connect your WhatsApp Business number and let Everychat answer customers, capture leads and book appointments, with your team able to take over at any time."
+        path="/welcome"
+        jsonLd={[organizationJsonLd(), websiteJsonLd(), softwareJsonLd(), faqJsonLd(FAQ)]}
+      />
       {/* hero */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -left-32 -top-24 size-[480px] animate-[blob_14s_ease-in-out_infinite] rounded-full opacity-60 blur-3xl" style={{ background: "radial-gradient(circle, #CFC4F4, transparent 70%)" }} />

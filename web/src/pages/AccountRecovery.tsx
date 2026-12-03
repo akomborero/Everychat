@@ -5,6 +5,7 @@ import { Logo } from "../components/Shell";
 import { Button, ErrorNote, Field, Input, Spinner } from "../components/ui";
 import { api, errorMessage } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { Seo } from "../lib/seo";
 
 function Centered({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -34,6 +35,7 @@ export function ForgotPasswordPage() {
 
   return (
     <Centered title="Forgot your password?">
+      <Seo title="Forgot your password" path="/forgot-password" noindex />
       {done ? (
         <div className="space-y-3">
           <p className="rounded-xl bg-green-s p-4">If an account exists for that email, we've sent a link to choose a new password. It works for one hour.</p>
@@ -69,10 +71,11 @@ export function ResetPasswordPage() {
     finally { setBusy(false); }
   }
 
-  if (!token) return <Centered title="Link not valid"><p className="text-muted">This reset link is incomplete.</p><Link to="/forgot-password" className="font-semibold text-violet hover:underline">Ask for a new one</Link></Centered>;
+  if (!token) return <Centered title="Link not valid"><Seo title="Reset password" path="/reset-password" noindex /><p className="text-muted">This reset link is incomplete.</p><Link to="/forgot-password" className="font-semibold text-violet hover:underline">Ask for a new one</Link></Centered>;
 
   return (
     <Centered title="Choose a new password">
+      <Seo title="Reset password" path="/reset-password" noindex />
       {done ? (
         <div className="space-y-3">
           <p className="flex items-center gap-2 rounded-xl bg-green-s p-4"><Check size={18} /> Password changed. You've been signed out everywhere.</p>
@@ -108,6 +111,7 @@ export function VerifyEmailPage() {
 
   return (
     <Centered title={state === "ok" ? "Email confirmed" : state === "working" ? "Confirming your email" : "Link not valid"}>
+      <Seo title="Verify email" path="/verify-email" noindex />
       {state === "working" && <Spinner className="size-6 text-violet" />}
       {state === "ok" && <p className="flex items-center gap-2 rounded-xl bg-green-s p-4"><Check size={18} /> Thanks, your email address is confirmed.</p>}
       {state === "bad" && <p className="text-muted">{message || "This link is incomplete."} You can ask for a new one from inside the app.</p>}

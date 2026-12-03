@@ -8,6 +8,7 @@ import { useAuth } from "../lib/auth";
 import { useApi, type ApiState } from "../lib/hooks";
 import { cn } from "../lib/cn";
 import { startLive, stopLive } from "../lib/live";
+import { Seo } from "../lib/seo";
 import type { Overview } from "../lib/types";
 
 export interface ShellContext { overview: ApiState<Overview> }
@@ -53,6 +54,7 @@ export function Shell() {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[232px_1fr]">
+      <Seo title="Dashboard" noindex />
       <aside className="sticky top-0 hidden h-dvh flex-col gap-1 bg-ink p-4 text-[#EDEAF7] lg:flex">
         <div className="px-2 pb-5 pt-1"><Logo dark /></div>
         {nav.map((n) => (

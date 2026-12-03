@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import { PublicLayout } from "../components/PublicLayout";
 import { BRAND_NAME, COMPANY_NAME, CONTACT_EMAIL, LEGAL_REVIEWED, LEGAL_UPDATED } from "../config";
-import { usePageTitle } from "../lib/hooks";
+import { Seo } from "../lib/seo";
 
 /*
  * DRAFT legal text written to match what this software actually does. It is not legal advice.
@@ -15,10 +15,10 @@ const Email = () => CONTACT_EMAIL
   ? <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-violet hover:underline">{CONTACT_EMAIL}</a>
   : <span className="rounded bg-red-s px-1.5 font-semibold text-red">[set VITE_CONTACT_EMAIL]</span>;
 
-function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
-  usePageTitle(title);
+function LegalLayout({ title, description, path, children }: { title: string; description: string; path: string; children: ReactNode }) {
   return (
     <PublicLayout>
+      <Seo title={title} description={description} path={path} />
       <article className="mx-auto max-w-3xl px-5 py-12">
         <h1 className="text-4xl font-extrabold">{title}</h1>
         <p className="mt-2 text-muted">Last updated {LEGAL_UPDATED}</p>
@@ -36,7 +36,7 @@ function LegalLayout({ title, children }: { title: string; children: ReactNode }
 
 export function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy Policy">
+    <LegalLayout title="Privacy Policy" description={`How ${COMPANY_NAME} collects, uses, and protects personal data in ${BRAND_NAME}.`} path="/privacy">
       <p>{COMPANY_NAME} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) runs {BRAND_NAME}, a service that lets businesses connect their WhatsApp number and use AI to answer customers, capture leads and manage bookings. This policy explains what personal data we handle and why. Questions: <Email />.</p>
 
       <h2>Two roles, and why they matter</h2>
@@ -109,7 +109,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service">
+    <LegalLayout title="Terms of Service" description={`Terms governing your use of ${BRAND_NAME}, including WhatsApp, AI, and account responsibilities.`} path="/terms">
       <p>These terms are an agreement between you and {COMPANY_NAME} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) about your use of {BRAND_NAME}. By creating an account or using the service you agree to them. If you use it for a business, you confirm you can bind that business.</p>
 
       <h2>The service</h2>
@@ -170,7 +170,7 @@ export function TermsPage() {
 
 export function DataDeletionPage() {
   return (
-    <LegalLayout title="Delete your data">
+    <LegalLayout title="Delete your data" description={`How to request deletion of your personal data from ${BRAND_NAME}.`} path="/data-deletion">
       <p>You can ask us to delete your data from {BRAND_NAME} at any time. This page explains how.</p>
 
       <h2>Delete it yourself</h2>

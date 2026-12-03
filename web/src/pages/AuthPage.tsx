@@ -4,6 +4,7 @@ import { Logo } from "../components/Shell";
 import { Button, ErrorNote, Field, Input } from "../components/ui";
 import { ApiError } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { Seo } from "../lib/seo";
 
 export default function AuthPage({ mode }: { mode: "login" | "register" }) {
   const { me, login, register } = useAuth();
@@ -35,6 +36,12 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.1fr]">
+      <Seo
+        title={isRegister ? "Create your account" : "Sign in"}
+        description={isRegister ? "Create your Everychat account and connect your WhatsApp Business number." : "Sign in to your Everychat dashboard."}
+        path={isRegister ? "/register" : "/login"}
+        noindex
+      />
       <section className="hidden flex-col justify-between bg-ink p-12 text-white lg:flex">
         <Logo dark />
         <div>

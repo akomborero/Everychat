@@ -3,8 +3,8 @@ import { ArrowRight, Check, Info, Lock } from "lucide-react";
 import { PublicLayout } from "../components/PublicLayout";
 import { Reveal } from "../components/Reveal";
 import { Visual } from "../components/mocks";
-import { CONTACT_EMAIL } from "../config";
-import { usePageTitle } from "../lib/hooks";
+import { CONTACT_EMAIL, SITE_URL } from "../config";
+import { Seo, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { FAQ, PLANS, PRODUCTS } from "../site/content";
 
 const primaryBtn = "inline-flex items-center gap-2 rounded-xl bg-violet px-6 py-3.5 text-lg font-semibold text-white shadow-lg shadow-violet/25 transition hover:-translate-y-0.5 hover:bg-violet-d";
@@ -24,12 +24,17 @@ function CtaBand({ title }: { title: string }) {
 export function ProductPage() {
   const { slug } = useParams();
   const product = PRODUCTS.find((p) => p.slug === slug);
-  usePageTitle(product?.name ?? "Product");
   if (!product) return <Navigate to="/welcome" replace />;
   const others = PRODUCTS.filter((p) => p.slug !== product.slug);
 
   return (
     <PublicLayout>
+      <Seo
+        title={`${product.name} | Everychat`}
+        description={product.intro}
+        path={`/product/${product.slug}`}
+        jsonLd={breadcrumbJsonLd([{ name: "Home", path: "/welcome" }, { name: product.name, path: `/product/${product.slug}` }])}
+      />
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-violet-s px-3.5 py-1.5 text-sm font-semibold text-violet-d"><product.icon size={16} />{product.name}</span>
@@ -85,9 +90,14 @@ export function ProductPage() {
 
 /* ---------------- /pricing ---------------- */
 export function PricingPage() {
-  usePageTitle("Pricing");
   return (
     <PublicLayout>
+      <Seo
+        title="Pricing"
+        description="See what goes into the cost of running an AI assistant on WhatsApp: subscription, Meta message fees, and AI usage. Plans being finalised."
+        path="/pricing"
+        jsonLd={faqJsonLd(FAQ.slice(4, 6))}
+      />
       <section className="mx-auto max-w-4xl px-5 pb-10 pt-14 text-center">
         <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-[1.04]">Simple, honest pricing.</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">Here is what goes into the cost of running an AI assistant on WhatsApp, so nothing surprises you.</p>
@@ -148,9 +158,13 @@ const SECURITY: [string, string][] = [
 ];
 
 export function SecurityPage() {
-  usePageTitle("Security");
   return (
     <PublicLayout>
+      <Seo
+        title="Security"
+        description="How Everychat protects your business and customer data: encrypted WhatsApp tokens, separated tenant data, role-based access, and validated AI actions."
+        path="/security"
+      />
       <section className="mx-auto max-w-4xl px-5 pb-8 pt-14">
         <span className="inline-flex items-center gap-2 rounded-full bg-violet-s px-3.5 py-1.5 text-sm font-semibold text-violet-d"><Lock size={16} />Security</span>
         <h1 className="mt-5 text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-[1.04]">Your customers trust you. We take that seriously.</h1>
@@ -173,9 +187,13 @@ export function SecurityPage() {
 
 /* ---------------- /contact ---------------- */
 export function ContactPage() {
-  usePageTitle("Contact");
   return (
     <PublicLayout>
+      <Seo
+        title="Contact"
+        description="Get in touch with the Everychat team for setup, pricing, or data protection questions."
+        path="/contact"
+      />
       <section className="mx-auto max-w-3xl px-5 py-16">
         <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-[1.04]">Talk to us.</h1>
         <p className="mt-4 text-lg text-muted">Questions about setting up, pricing or how it handles your data? Send us a message and a person will reply.</p>

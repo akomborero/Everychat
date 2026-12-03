@@ -17,6 +17,7 @@ import LandingPage from "./pages/LandingPage";
 import { ContactPage, PricingPage, ProductPage, SecurityPage } from "./pages/SitePages";
 import { DataDeletionPage, PrivacyPage, TermsPage } from "./pages/Legal";
 import { ForgotPasswordPage, ResetPasswordPage, VerifyEmailPage } from "./pages/AccountRecovery";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function RequireAuth() {
   const { me, loading } = useAuth();
@@ -57,7 +58,7 @@ export default function App() {
                 <Route path="admin" element={<AdminPage />} />
               </Route>
             </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </ToastProvider>
       </AuthProvider>
