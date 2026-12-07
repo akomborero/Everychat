@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /inbox
+Disallow: /leads
+Disallow: /customers
+Disallow: /bookings
+Disallow: /knowledge
+Disallow: /ai
+Disallow: /settings
+Disallow: /analytics
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /api/
+
+Sitemap: https://everychat.co.zw/sitemap.xml
